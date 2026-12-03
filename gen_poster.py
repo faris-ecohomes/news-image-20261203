@@ -474,6 +474,11 @@ def draw_map(d, x, y, w, h):
         d.polygon(pts, fill=(245, 240, 225), outline=(150, 150, 140))
     for p in PANELS:
         px, py = project(p[10], p[11], mx, my, mw, mh)
+        # nudge the Europe / Middle East cluster apart so pins stay readable
+        ox, oy = {1: (-10, -6), 5: (12, 2), 7: (6, -10), 12: (-2, 10),
+                  9: (-10, 0), 2: (8, -6), 3: (-10, 6), 10: (12, -8),
+                  8: (8, -8), 13: (-8, 6)}.get(p[0], (0, 0))
+        px, py = px + ox, py + oy
         col = REGION_COLOUR[p[2]]
         d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=col, outline=(255, 255, 255))
         d.text((px, py), str(p[0]), font=font(SANS_B, 7), fill=(255, 255, 255),

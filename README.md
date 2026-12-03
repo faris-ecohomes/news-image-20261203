@@ -6,6 +6,8 @@
 
 A one-page newspaper broadsheet that sums up Thursday 3 December 2026 in 45 dated world-news stories: 3 hero panels, 10 more illustrated panels, a day-in-numbers strip, a UTC timeline, a pin map, 32 more briefs, and a date check. The poster is drawn in code by `gen_poster.py` (Python + Pillow) and shipped as `entry.png`; `main.ts` copies it to the output directory.
 
+Every story happened or was first reported on 3 December 2026 (UTC), checked against same-day reporting from Reuters, AP, BBC, Al Jazeera, NASA, WMO, Bloomberg, the UN and others. Stories from other days are listed in the poster's DATE CHECK box, not in the news.
+
 ## Run it
 
 ```sh
